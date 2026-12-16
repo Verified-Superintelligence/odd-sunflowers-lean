@@ -18,32 +18,38 @@ sources:
     type: paper
     authors: [Devin Liu]
     relationship: formalizes
-    url: https://github.com/Verified-Superintelligence/odd-sunflowers/releases/tag/v1.0.0
+    id: https://github.com/Verified-Superintelligence/odd-sunflowers/releases/tag/v1.0.0
     note: December 2026, Theorem 1. The paper and formal proof were developed together. The compared finite statement omits the antichain clause.
   - title: Odd-sunflowers
     type: paper
     authors: [Peter Frankl, János Pach, Dömötör Pálvölgyi]
     relationship: background
-    url: https://doi.org/10.1016/j.jcta.2024.105889
+    id: https://doi.org/10.1016/j.jcta.2024.105889
     note: Definition and previous lower bound in Theorem 3 (2024).
   - title: New rate pairs in the zero-error capacity region of the binary multiplying channel without feedback
     type: paper
     authors: [Ludo Tolhuizen]
     relationship: background
-    url: https://doi.org/10.1109/18.841182
+    id: https://doi.org/10.1109/18.841182
     note: Precedent for random binary matrix counting (2000).
   - title: On cancellative pairs of families of subsets
     type: paper
     authors: [Yijia Fang, Hao Huang]
     relationship: background
-    url: https://arxiv.org/abs/2609.01483
+    id: https://arxiv.org/abs/2609.01483
     note: Section 3 describes Tolhuizen's construction (2026).
 automation:
   methods:
     - method: agent
+      models: [claude-opus-5-5]
       tool_setup: Anthropic Claude Opus 5.5 developed the construction and proof and contributed Lean code.
     - method: agent
+      models: [GPT-6]
       tool_setup: OpenAI Codex (GPT-6) completed the Lean proof, prepared the comparison and assisted with review and writing.
 review:
   status: agent-reviewed
   notes: Separate AI review of statements, arguments and sources. No human peer review or independent human mathematical verification is claimed.
+related_formalizations:
+  - id: https://github.com/google-deepmind/formal-papers-2024/tree/main/arxiv/2406.18437
+    relationship: independent
+    note: Separate treatment of Petr and Turek on temperate families. We do not import it or rely on its results.

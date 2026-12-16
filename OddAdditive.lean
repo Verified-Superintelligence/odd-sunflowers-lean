@@ -367,20 +367,15 @@ def deg (H : Multiset (Finset α)) (x : α) : ℕ :=
 def IsOddSunflower (H : Multiset (Finset α)) : Prop :=
   2 ≤ Multiset.card H ∧ (∀ A ∈ H, A.Nonempty) ∧ ∀ x : α, deg H x = 0 ∨ Odd (deg H x)
 
-instance [Fintype α] (H : Multiset (Finset α)) : Decidable (IsOddSunflower H) := by
-  unfold IsOddSunflower; infer_instance
-
 /-- A family `F` is odd-sunflower-free if no subfamily `G ⊆ F` is an odd-sunflower. -/
 def OddSunflowerFree (F : Finset (Finset α)) : Prop :=
   ∀ G ⊆ F, ¬ IsOddSunflower G.val
 
-instance [Fintype α] (F : Finset (Finset α)) : Decidable (OddSunflowerFree F) :=
-  decidable_of_iff (∀ G ∈ F.powerset, ¬ IsOddSunflower G.val) (by
-    simp only [Finset.mem_powerset]; rfl)
-
 /-- `f_odd(n)`: maximum size of an odd-sunflower-free family of subsets of `[n]`. -/
-def fOdd (n : ℕ) : ℕ :=
-  ((Finset.univ : Finset (Finset (Finset (Fin n)))).filter OddSunflowerFree).sup Finset.card
+noncomputable def fOdd (n : ℕ) : ℕ := by
+  classical
+  exact
+    ((Finset.univ : Finset (Finset (Finset (Fin n)))).filter OddSunflowerFree).sup Finset.card
 
 /-- `μ_odd := limsup f_odd(n)^{1/n}`. -/
 noncomputable def muOdd : ℝ :=
@@ -426,8 +421,9 @@ theorem osf_map {β γ : Type*} [DecidableEq β] [DecidableEq γ] (e : β ≃ γ
     exact hodd.2.2 (e x)
 
 lemma card_le_fOdd {N : ℕ} {F : Finset (Finset (Fin N))} (hF : Defs.OddSunflowerFree F) :
-    F.card ≤ Defs.fOdd N :=
-  Finset.le_sup (f := Finset.card) (Finset.mem_filter.2 ⟨Finset.mem_univ _, hF⟩)
+    F.card ≤ Defs.fOdd N := by
+  classical
+  exact Finset.le_sup (f := Finset.card) (Finset.mem_filter.2 ⟨Finset.mem_univ _, hF⟩)
 
 lemma fOdd_le_two_pow (N : ℕ) : Defs.fOdd N ≤ 2 ^ N := by
   unfold Defs.fOdd
