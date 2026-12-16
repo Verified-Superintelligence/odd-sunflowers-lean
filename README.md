@@ -8,7 +8,7 @@ Start with [Challenge.lean](Challenge.lean). An odd-sunflower consists of at lea
 
 All three results are in the namespace `OddAdditive`.
 
-* `apex_finite` gives an odd-sunflower-free family with at least $(11/2)^n/(4(n+1))$ members for every integer $n\ge 1$. The ground set has four points per block and one common extra point, represented by `none`. The paper also proves the antichain property, which is omitted from this theorem's statement.
+* `apex_finite` gives an odd-sunflower-free family with at least $(11/2)^n/(4(n+1))$ members for every integer $n\ge 1$. The ground set has four points per block and one extra point, represented by `none`. In the construction used in the proof, this extra point belongs to every member of the family. The paper also proves the antichain property, which is omitted from this theorem's statement.
 * `apex_liminf` bounds the lower limit of the Nth roots of the maximum family sizes below by $(11/2)^{1/4}$. Unused points extend the construction to all sufficiently large sizes.
 * `apex_decimal` proves that the upper limit, called `Defs.muOdd`, exceeds the exact rational 1.531407. The paper cites the known existence of the limit. The formalization needs no such assumption and does not claim to prove convergence.
 
