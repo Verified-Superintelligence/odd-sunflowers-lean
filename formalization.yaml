@@ -1,0 +1,49 @@
+version: v0.4
+project:
+  name: An improved lower bound for odd-sunflower-free families
+  authors: [Devin Liu]
+  responsible_maintainers: [Devin Liu]
+  license: Apache-2.0
+  description: >-
+    For every positive integer n there exists an odd-sunflower-free family
+    on 4n+1 points of size at least (11/2)^n divided by 4(n+1).
+    The lower limit of the Nth roots of the extremal sizes is at least
+    the fourth root of 11/2, and the upper limit exceeds 1.531407.
+    The proof uses a common point and a first-moment count over binary linear maps.
+classification:
+  arxiv: [math.CO]
+  msc2020: [05D05]
+sources:
+  - title: An improved lower bound for odd-sunflower-free families
+    type: paper
+    authors: [Devin Liu]
+    relationship: formalizes
+    url: https://github.com/Verified-Superintelligence/odd-sunflowers/releases/tag/v1.0.0
+    note: December 2026, Theorem 1. The paper and formal proof were developed together. The compared finite statement omits the antichain clause.
+  - title: Odd-sunflowers
+    type: paper
+    authors: [Peter Frankl, János Pach, Dömötör Pálvölgyi]
+    relationship: background
+    url: https://doi.org/10.1016/j.jcta.2024.105889
+    note: Definition and previous lower bound in Theorem 3 (2024).
+  - title: New rate pairs in the zero-error capacity region of the binary multiplying channel without feedback
+    type: paper
+    authors: [Ludo Tolhuizen]
+    relationship: background
+    url: https://doi.org/10.1109/18.841182
+    note: Precedent for random binary matrix counting (2000).
+  - title: On cancellative pairs of families of subsets
+    type: paper
+    authors: [Yijia Fang, Hao Huang]
+    relationship: background
+    url: https://arxiv.org/abs/2609.01483
+    note: Section 3 describes Tolhuizen's construction (2026).
+automation:
+  methods:
+    - method: agent
+      tool_setup: Anthropic Claude Opus 5.5 developed the construction and proof and contributed Lean code.
+    - method: agent
+      tool_setup: OpenAI Codex (GPT-6) completed the Lean proof, prepared the comparison and assisted with review and writing.
+review:
+  status: agent-reviewed
+  notes: Separate AI review of statements, arguments and sources. No human peer review or independent human mathematical verification is claimed.

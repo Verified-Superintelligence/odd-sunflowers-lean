@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["OddAdditive.apex_finite", "OddAdditive.apex_liminf", "OddAdditive.apex_decimal"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}
